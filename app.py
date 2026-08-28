@@ -125,7 +125,7 @@ def signup():
                 <input type="text" name="identifier" required placeholder="email@gmail.com o 09xxxxxxxxx">
                 <label>Password:</label>
                 <input type="password" name="password" required placeholder="••••••••">
-                <button type="submit" class="btn btn-success">Padayon (Get Code)</button>
+                <button type="submit" class="btn btn-success">Padayon (Kuhaa ang Code)</button>
             </form>
             <a href="/" class="btn btn-primary" style="margin-top: 10px; text-align:center;">Naa naay Account? Login</a>
         </div></div>
@@ -160,10 +160,13 @@ def verify_code():
     <body>
         <div class="auth-wrapper"><div class="auth-card">
             <h2>📖 Security Check</h2>
-            <p style="font-size: 13px; color: #64748b; text-align:center;">Gi-send namo ang code sa: <br><b>{{ identifier }}</b></p>
-            <div style="background: #e0f2fe; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; color: #0369a1;">
-                🧪 <b>Code para sa pag-test:</b> <br><span style="font-size: 18px; font-weight: 800;">{{ debug_code }}</span>
+            <p style="font-size: 13px; color: #64748b; text-align:center;">Gi-send namo ang code sa: <br><b>{{{{ identifier }}}}</b></p>
+            
+            <div style="background: #e0f2fe; border: 2px dashed #38bdf8; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; color: #0369a1;">
+                🧪 <b>Code para sa pag-test:</b> <br>
+                <span style="font-size: 24px; font-weight: 800; letter-spacing: 3px; color: #1d4ed8;">{{{{ debug_code }}}}</span>
             </div>
+
             {{% if error %}}<div class="error">{{{{ error }}}}</div>{{% endif %}}
             <form method="POST">
                 <label>I-enter ang 6-Digit Code:</label>
