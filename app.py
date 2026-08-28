@@ -73,7 +73,7 @@ def login():
             return redirect(url_for('chat_room'))
         else:
             error = "Mali ang Email/Number o Password!"
-    return render_template_string(f'''
+    return render_template_string('''
     <!DOCTYPE html>
     <html><head><title>Login - Gbook</title>{base_style}</head>
     <body>
@@ -111,7 +111,7 @@ def signup():
             session['verify_id'] = identifier
             session['debug_code'] = code
             return redirect(url_for('verify_code'))
-    return render_template_string(f'''
+    return render_template_string('''
     <!DOCTYPE html>
     <html><head><title>Sign Up - Gbook</title>{base_style}</head>
     <body>
@@ -154,7 +154,7 @@ def verify_code():
             return redirect(url_for('login'))
         else:
             error = "Mali ang gi-type nga Verification Code!"
-    return render_template_string(f'''
+    return render_template_string('''
     <!DOCTYPE html>
     <html><head><title>Verify Code - Gbook</title>{base_style}</head>
     <body>
@@ -191,7 +191,7 @@ def chat_room():
             save_data(MSG_FILE, messages)
         return redirect(url_for('chat_room'))
     messages = load_data(MSG_FILE)
-    return render_template_string(f'''
+    return render_template_string('''
     <!DOCTYPE html>
     <html><head><title>Gbook - Dashboard</title>{base_style}</head>
     <body>
